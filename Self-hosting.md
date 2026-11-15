@@ -57,5 +57,5 @@ volume until you remove them.
 
 ## Without hosting BRouter
 
-Set `BROUTER_URL=https://brouter.de/brouter` and run only the `dora` service: `docker compose up -d dora --no-deps`.
+Set `BROUTER_URL=https://brouter.de/brouter` and run only the `dora` service: `docker compose up -d --no-deps dora`.
 Read the throttling notes in [[Configuration]] first.

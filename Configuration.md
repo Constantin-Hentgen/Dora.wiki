@@ -13,9 +13,9 @@ make `docker compose up` work on a fresh machine. The template is
 | `REQUEST_TIMEOUT_S` | `45` | Total time budget of one loop request, in seconds. `[Since v0.1.0]` |
 
 **The public BRouter.** `BROUTER_URL=https://brouter.de/brouter` works without hosting anything, but it is a free
-community server that answers **HTTP 403** when hammered. When Dora sees that URL it throttles hard: a few calls per
-request, never more than 4 in parallel, and `/health` probes it at most every 5 minutes. Self-host for anything
-beyond personal use.
+community server that answers **HTTP 403** when hammered. When Dora sees that URL, `/health` probes it at most every
+5 minutes `[Since v0.1.0]`, and the loop generator (milestone 2) keeps to a few calls per request, never more than 4 in
+parallel. Self-host for anything beyond personal use.
 
 ## Service
 
