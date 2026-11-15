@@ -6,7 +6,7 @@ on OpenStreetMap data and returns each loop as a GPX file, a map image and stats
 
 > Status: early development. `[Since v0.1.0]` gives the scaffold: Docker stack, BRouter segment downloader and `/health`.
 > The loop generator (milestone 2) and the HTTP API (milestone 3) come next. Progress is on the
-> [project board](https://github.com/users/Constantin-Hentgen/projects/8).
+> [project board](https://github.com/users/Constantin-Hentgen/projects/14).
 
 ## How it fits together
 
