@@ -1,0 +1,93 @@
+# Library
+
+`[Since v0.2.0]`
+
+```sh
+pip install dora-routes
+```
+
+The library needs a BRouter to talk to: the [[Self-hosting]] stack, or any BRouter set with `BROUTER_URL` (see
+[[Configuration]]). It imports no web framework.
+
+## Find loops
+
+```python
+from dora_routes import find_loops_sync, to_gpx
+
+result = find_loops_sync(start={"lat": 48.835, "lon": 2.44}, distance_km=8)
+for i, loop in enumerate(result.loops, 1):
+    print(loop.caption)
+    open(f"loop-{i}.gpx", "wb").write(to_gpx(loop.points, f"Loop {i}"))
+```
+
+In async code, `await find_loops(...)` takes the same arguments. Both return a `LoopsResult` (`start`, `target_km`,
+`place`, `loops`), best loop first. Fewer loops than asked, or none, come back when BRouter finds too few clean ones
+within the time budget.
+
+### Request fields
+
+| Field | Default | Meaning |
+|---|---|---|
+| `start` | | `{"lat": …, "lon": …}`: start and finish. Give this or `place`. |
+| `place` | | Free text, geocoded with Nominatim (`"bois de vincennes"`). Raises `PlaceNotFoundError` if unknown. |
+| `near` | | Where to look first when geocoding `place`. |
+| `distance_km` | | Wanted length, 1–300. Give this or `duration_min`. |
+| `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km`, `speed_kmh`, or the activity's default pace (running: 6:00 min/km). |
+| `activity` | `running` | Only `running` for now. |
+| `surface` | `mixed` | `paved`, `unpaved` or `mixed`. |
+| `count` | `3` | Distinct loops wanted, 1–5. |
+| `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |
+| `never_done` | `false` | Keep only loops with at least 80 % outside `avoid_tracks`. If none qualifies, the single most novel loop is returned; check its `novelty`. |
+| `lang` | `en` | Caption language: `en` or `fr`. |
+
+A bad request raises `pydantic.ValidationError`. You can also build a `LoopRequest` yourself and pass it.
+
+### Loop fields
+
+| Field | Meaning |
+|---|---|
+| `points` | `(lat, lon, elevation or None)` tuples. The GPX and the map are drawn from exactly these. |
+| `km`, `climb_m`, `bearing` | Length of `points`, climb, and the direction the loop heads to from the start. |
+| `shares.deserted` | Share on paths, tracks, bridleways and footways without designated bike traffic: no cars, no crowds. |
+| `shares.calm`, `shares.busy`, `shares.crowded` | Share on small streets; on main roads; on pedestrian streets, cycleways and shared bike paths. |
+| `shares.paved`, `shares.marked` | Share paved; share on waymarked hiking trails. |
+| `crossings`, `crossings_per_km` | Pedestrian crossings and traffic lights passed. |
+| `novelty` | Share never done before (only with `avoid_tracks` or `never_done`). |
+| `caption` | One line for humans: `8.0 km · 59 % away from cars and crowds · 20 crossings · 25 m climb`. |
+
+## GPX and map
+
+```python
+from dora_routes import render_map, to_gpx
+from dora_routes.config import get_settings
+
+gpx: bytes = to_gpx(loop.points, "Morning loop")              # GPX 1.1, elevation, OSM attribution
+png: bytes = await render_map(loop.points, get_settings())     # OSM tiles, loop, "© OpenStreetMap contributors"
+```
+
+Map tiles are cached on disk for a week. The public OSM tile servers are for low volume only: set `TILE_URL` to your
+own or a commercial tile server for more.
+
+## How loops are built
+
+1. **Triangle.** From the start, two waypoints at radius `distance / (3 × 1.25)`, 30° either side of a bearing; BRouter
+   routes start → A → B → start. Streets make a loop about 25 % longer than the triangle.
+2. **Bearings.** Six bearings (eight for "never done") are routed concurrently, at most 4 BRouter calls at a time.
+3. **Refit.** The radius is adjusted from the measured length, up to 3 calls per bearing, until the loop is within
+   ±5 %. Once two tries bracket the distance, the radius is interpolated between them.
+4. **Dead-end spurs.** When a waypoint falls in a cul-de-sac, the router goes in and comes back the same way. It is
+   invisible on a map but a watch would send you into it. Spurs are cut from the track (no extra routing call, up to
+   3 passes for nested ones) and the distance is recomputed. A loop that still has one is never returned.
+5. **Filter and rank.** Loops with over 8 % of out-and-back are dropped when alternatives exist. The rest are scored:
+   deserted share first, then calm streets; busy roads, crowds, bikes and crossings per km cost points; the wanted
+   surface adds its own term. Loops within ±10 % of the distance are picked before any other.
+6. **Distinct.** Picked loops head in directions at least 90° apart, relaxed to 60° if that leaves too few.
+
+The whole request has a time budget (`REQUEST_TIMEOUT_S`, 45 s): bearings still routing when it runs out are dropped.
+
+## Live test
+
+```sh
+docker compose up -d brouter          # or any BRouter with the Paris tile
+uv run --frozen python -m pytest -q -m brouter
+```

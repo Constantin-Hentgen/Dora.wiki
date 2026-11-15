@@ -11,11 +11,22 @@ make `docker compose up` work on a fresh machine. The template is
 | `BROUTER_URL` | `http://localhost:17777/brouter` (compose: `http://brouter:17777/brouter`) | BRouter HTTP endpoint. `[Since v0.1.0]` |
 | `BROUTER_TIMEOUT_S` | `15` | Timeout of a single BRouter call, in seconds. `[Since v0.1.0]` |
 | `REQUEST_TIMEOUT_S` | `45` | Total time budget of one loop request, in seconds. `[Since v0.1.0]` |
+| `BROUTER_MAX_PARALLEL` | `4` | BRouter calls in flight at once, 1–4. Keep `BROUTER_MAXTHREADS` at least as high. `[Since v0.2.0]` |
 
 **The public BRouter.** `BROUTER_URL=https://brouter.de/brouter` works without hosting anything, but it is a free
 community server that answers **HTTP 403** when hammered. When Dora sees that URL, `/health` probes it at most every
-5 minutes `[Since v0.1.0]`, and the loop generator (milestone 2) keeps to a few calls per request, never more than 4 in
-parallel. Self-host for anything beyond personal use.
+5 minutes `[Since v0.1.0]`. The loop generator sends at most 4 calls at once, starts them at least 0.5 s apart, and
+retries a 403 once after a 3 s pause `[Since v0.2.0]`. A request costs 6 to 24 calls. Self-host for anything beyond
+personal use.
+
+## Geocoding and maps
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NOMINATIM_URL` | `https://nominatim.openstreetmap.org/search` | Geocoder for `place`. Dora sends at most 1 request per second and caches answers, as Nominatim's policy asks. `[Since v0.2.0]` |
+| `TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | Map tile template. The OSM servers are for low volume: use your own or a commercial server otherwise. `[Since v0.2.0]` |
+| `TILE_CACHE_DIR` | `~/.cache/dora-routes/tiles` | Disk cache for tiles (kept 7 days). `[Since v0.2.0]` |
+| `MAP_SIZE_PX` | `800` | Width and height of the map image, 200–2000. `[Since v0.2.0]` |
 
 ## Service
 
@@ -40,6 +51,6 @@ These are read by `docker-compose.yml`, not by Dora itself.
 |---|---|---|
 | `DORA_PORT` | `8000` | Host port of the API. `[Since v0.1.0]` |
 | `DORA_IMAGE` | `ghcr.io/constantin-hentgen/dora:latest` | Image for `dora` and `segments`. Built locally from the repo until images are published. `[Since v0.1.0]` |
-| `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter:v1.7.8` | BRouter image. `[Since v0.1.0]` |
+| `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter@sha256:fbc2a0e4…` | BRouter image, pinned by digest. `[Changed in v0.2.0]`: v1.7.8 could not read current segment files; see [[Self-hosting]]. |
 | `BROUTER_MAXTHREADS` | `4` | BRouter worker threads; Dora sends at most 4 routing calls at once. `[Since v0.1.0]` |
 | `BROUTER_JAVA_OPTS` | `-Xmx1024M -Xms128M -Xmn8M -DmaxRunningTime=60 …` | JVM options; 1 GB heap is enough for 150 km bike loops. `[Since v0.1.0]` |

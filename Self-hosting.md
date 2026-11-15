@@ -49,6 +49,22 @@ dora-segments --bbox 5.8,45.0,7.2,46.5 --dry-run      # list the tiles of anothe
 dora-segments --force                                  # re-download everything
 ```
 
+## Updating BRouter
+
+`[Changed in v0.2.0]` Segment files are rebuilt upstream with BRouter's current lookup table. A BRouter that is too
+old refuses them with `lookup version mismatch (old rd5?)`; that happened with the v1.7.8 image shipped in v0.1.0.
+Upstream publishes no release images after v1.7.8, so `docker-compose.yml` pins a `master` build by digest.
+
+If the mismatch error appears after a segment refresh, BRouter needs a newer build:
+
+```sh
+docker pull ghcr.io/abrensch/brouter:master
+docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/abrensch/brouter:master
+```
+
+Put the printed `ghcr.io/abrensch/brouter@sha256:…` in `BROUTER_IMAGE` (in `.env`), then `docker compose up -d brouter`.
+New Dora releases update the default.
+
 ## Another region
 
 Set `SEGMENTS_BBOX` to `min_lon,min_lat,max_lon,max_lat`. Tiles are 5°×5°, so a whole country is usually 2 to 9 tiles.

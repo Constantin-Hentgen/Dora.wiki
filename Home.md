@@ -4,8 +4,9 @@
 of a chosen distance, for **running, hiking and cycling**. It routes with [BRouter](https://github.com/abrensch/brouter)
 on OpenStreetMap data and returns each loop as a GPX file, a map image and stats.
 
-> Status: early development. `[Since v0.1.0]` gives the scaffold: Docker stack, BRouter segment downloader and `/health`.
-> The loop generator (milestone 2) and the HTTP API (milestone 3) come next. Progress is on the
+> Status: early development. `[Since v0.1.0]`: Docker stack, BRouter segment downloader and `/health`.
+> `[Since v0.2.0]`: the loop generator as a Python library, for running. The HTTP API (milestone 3) comes next.
+> Progress is on the
 > [project board](https://github.com/users/Constantin-Hentgen/projects/14).
 
 ## How it fits together
@@ -32,6 +33,7 @@ Two ways to use it:
 
 ## Pages
 
+- [[Library]]: `find_loops`, request and loop fields, GPX and map, how loops are built and scored.
 - [[Self-hosting]]: run the stack with docker compose, keep the map data up to date.
 - [[Configuration]]: every environment variable.
 
@@ -39,4 +41,4 @@ Two ways to use it:
 
 Dora is [MIT](https://github.com/Constantin-Hentgen/Dora/blob/main/LICENSE). Map data © OpenStreetMap contributors,
 [ODbL](https://opendatacommons.org/licenses/odbl/): maps and GPX files you share must keep the attribution
-(the GPX and map images Dora will produce carry it). The name is a nod to Dora the Explorer.
+(the GPX files and map images Dora produces carry it). The name is a nod to Dora the Explorer.
