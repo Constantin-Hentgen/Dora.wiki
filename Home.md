@@ -37,6 +37,6 @@ Two ways to use it:
 
 ## Licence and attribution
 
-Dora is [MIT](https://github.com/Constantin-Hentgen/dora/blob/main/LICENSE). Map data © OpenStreetMap contributors,
+Dora is [MIT](https://github.com/Constantin-Hentgen/Dora/blob/main/LICENSE). Map data © OpenStreetMap contributors,
 [ODbL](https://opendatacommons.org/licenses/odbl/): maps and GPX files you share must keep the attribution
 (the GPX and map images Dora will produce carry it). The name is a nod to Dora the Explorer.

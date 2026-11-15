@@ -10,7 +10,7 @@
 ## Start
 
 ```sh
-git clone https://github.com/Constantin-Hentgen/dora && cd dora
+git clone https://github.com/Constantin-Hentgen/Dora && cd Dora
 cp .env.example .env          # optional: edit SEGMENTS_BBOX if you are not in France
 docker compose up -d
 curl localhost:8000/health
@@ -33,7 +33,7 @@ OpenStreetMap changes every day and the public segment server rebuilds tiles abo
 for loop routing. Add a cron line on the host:
 
 ```cron
-0 4 1 * *  cd /path/to/dora && docker compose run --rm segments && docker compose restart brouter
+0 4 1 * *  cd /path/to/Dora && docker compose run --rm segments && docker compose restart brouter
 ```
 
 - Only tiles that changed upstream are downloaded (same size and `Last-Modified` → skipped).

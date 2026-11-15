@@ -2,7 +2,7 @@
 
 Dora reads environment variables, or a `.env` file in its working directory. Every variable is optional: the defaults
 make `docker compose up` work on a fresh machine. The template is
-[`.env.example`](https://github.com/Constantin-Hentgen/dora/blob/main/.env.example).
+[`.env.example`](https://github.com/Constantin-Hentgen/Dora/blob/main/.env.example).
 
 ## Routing
 
@@ -21,7 +21,7 @@ parallel. Self-host for anything beyond personal use.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `USER_AGENT` | `dora-routes/{version} (+https://github.com/Constantin-Hentgen/dora)` | Sent to BRouter, Nominatim and tile servers; `{version}` is replaced. Keep it generic: never put a name or e-mail here. `[Since v0.1.0]` |
+| `USER_AGENT` | `dora-routes/{version} (+https://github.com/Constantin-Hentgen/Dora)` | Sent to BRouter, Nominatim and tile servers; `{version}` is replaced. Keep it generic: never put a name or e-mail here. `[Since v0.1.0]` |
 | `LOG_LEVEL` | `INFO` | Python logging level. `[Since v0.1.0]` |
 
 ## BRouter segments (`dora-segments`)
