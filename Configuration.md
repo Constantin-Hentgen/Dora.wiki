@@ -32,6 +32,8 @@ personal use.
 
 | Variable | Default | Meaning |
 |---|---|---|
+| `RESULT_TTL_S` | `900` | How long loops stay downloadable at `GET /v1/loops/{id}.gpx` and `.png`, in seconds. `[Since v0.3.0]` |
+| `RESULT_CACHE_SIZE` | `200` | Most loops kept in memory for those downloads (oldest evicted first). `[Since v0.3.0]` |
 | `USER_AGENT` | `dora-routes/{version} (+https://github.com/Constantin-Hentgen/Dora)` | Sent to BRouter, Nominatim and tile servers; `{version}` is replaced. Keep it generic: never put a name or e-mail here. `[Since v0.1.0]` |
 | `LOG_LEVEL` | `INFO` | Python logging level. `[Since v0.1.0]` |
 
@@ -50,7 +52,7 @@ These are read by `docker-compose.yml`, not by Dora itself.
 | Variable | Default | Meaning |
 |---|---|---|
 | `DORA_PORT` | `8000` | Host port of the API. `[Since v0.1.0]` |
-| `DORA_IMAGE` | `ghcr.io/constantin-hentgen/dora:latest` | Image for `dora` and `segments`. Built locally from the repo until images are published. `[Since v0.1.0]` |
+| `DORA_IMAGE` | `dora:local` | Image for `dora` and `segments`, built from the checkout. Override to use an image you host yourself. `[Changed in v0.3.0]`: was a GHCR name that was never published. |
 | `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter@sha256:fbc2a0e4…` | BRouter image, pinned by digest. `[Changed in v0.2.0]`: v1.7.8 could not read current segment files; see [[Self-hosting]]. |
 | `BROUTER_MAXTHREADS` | `4` | BRouter worker threads; Dora sends at most 4 routing calls at once. `[Since v0.1.0]` |
 | `BROUTER_JAVA_OPTS` | `-Xmx1024M -Xms128M -Xmn8M -DmaxRunningTime=60 …` | JVM options; 1 GB heap is enough for 150 km bike loops. `[Since v0.1.0]` |

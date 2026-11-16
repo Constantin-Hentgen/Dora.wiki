@@ -49,6 +49,12 @@ dora-segments --bbox 5.8,45.0,7.2,46.5 --dry-run      # list the tiles of anothe
 dora-segments --force                                  # re-download everything
 ```
 
+## The Docker image
+
+`[Changed in v0.3.0]` There is no published image: `docker compose up -d` builds `dora:local` from the checkout
+(the `dora` and `segments` services share it). After `git pull`, run `docker compose up -d --build`. To use an image
+you built or host elsewhere, set `DORA_IMAGE` in `.env`.
+
 ## Updating BRouter
 
 `[Changed in v0.2.0]` Segment files are rebuilt upstream with BRouter's current lookup table. A BRouter that is too

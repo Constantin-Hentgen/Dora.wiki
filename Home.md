@@ -5,7 +5,8 @@ of a chosen distance, for **running, hiking and cycling**. It routes with [BRout
 on OpenStreetMap data and returns each loop as a GPX file, a map image and stats.
 
 > Status: early development. `[Since v0.1.0]`: Docker stack, BRouter segment downloader and `/health`.
-> `[Since v0.2.0]`: the loop generator as a Python library, for running. The HTTP API (milestone 3) comes next.
+> `[Since v0.2.0]`: the loop generator as a Python library, for running. `[Since v0.3.0]`: the HTTP API, a typed
+> Python client.
 > Progress is on the
 > [project board](https://github.com/users/Constantin-Hentgen/projects/14).
 
@@ -33,6 +34,7 @@ Two ways to use it:
 
 ## Pages
 
+- [[API]]: `POST /v1/loops`, GPX and map downloads, errors, the Python client.
 - [[Library]]: `find_loops`, request and loop fields, GPX and map, how loops are built and scored.
 - [[Self-hosting]]: run the stack with docker compose, keep the map data up to date.
 - [[Configuration]]: every environment variable.

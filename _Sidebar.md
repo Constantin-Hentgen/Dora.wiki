@@ -1,5 +1,6 @@
 **[[Home]]**
 
+- [[API]]
 - [[Library]]
 - [[Self-hosting]]
 - [[Configuration]]
