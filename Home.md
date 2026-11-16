@@ -35,6 +35,7 @@ Two ways to use it:
 ## Pages
 
 - [[API]]: `POST /v1/loops`, GPX and map downloads, errors, the Python client.
+- [[Bob-integration]]: plug Bob (the Telegram coach) into Dora: stack, request, response, captions.
 - [[Profiles]]: how the running profile keeps loops away from cars, crowds and crossings, and what it gained.
 - [[Library]]: `find_loops`, request and loop fields, GPX and map, how loops are built and scored.
 - [[Self-hosting]]: run the stack with docker compose, keep the map data up to date.

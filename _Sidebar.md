@@ -1,6 +1,7 @@
 **[[Home]]**
 
 - [[API]]
+- [[Bob-integration]]
 - [[Profiles]]
 - [[Library]]
 - [[Self-hosting]]

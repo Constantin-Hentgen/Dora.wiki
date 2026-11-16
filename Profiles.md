@@ -5,7 +5,7 @@
 A BRouter *profile* (`.brf` file) tells the router what each kind of way costs. Dora's loop generator can only choose
 between the routes BRouter offers, so a profile that already dislikes cars, crowds and street crossings gives better
 loops than re-ranking afterwards. Custom profiles live in [`profiles/`](https://github.com/Constantin-Hentgen/Dora/tree/main/profiles)
-and are mounted into the BRouter container by `docker-compose.yml`.
+and are copied into the BRouter image (`brouter.Dockerfile`) next to the built-in ones. `[Changed in v0.5.0]`: they used to be bind-mounted, which does not work when Dora is added to another project's stack (see [[Bob-integration]]).
 
 | Profile | Activity | Based on |
 |---|---|---|
@@ -76,6 +76,6 @@ It needs a BRouter that has both profiles and the tiles of the start points (the
 ## Adding a profile
 
 1. Put `name.brf` in `profiles/` (start from a BRouter built-in profile, keep its licence note).
-2. Mount it in `docker-compose.yml`: `./profiles/name.brf:/profiles2/name.brf:ro`.
-3. Point an `Activity` at it; a test checks the file exists and is mounted.
+2. Nothing to register: `brouter.Dockerfile` copies every `profiles/*.brf`. Rebuild with `docker compose up -d --build`.
+3. Point an `Activity` at it; a test checks the file exists.
 4. Measure it with `scripts/compare_profiles.py` and put the table in the pull request.

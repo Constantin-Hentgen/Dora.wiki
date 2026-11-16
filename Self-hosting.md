@@ -55,6 +55,12 @@ dora-segments --force                                  # re-download everything
 (the `dora` and `segments` services share it). After `git pull`, run `docker compose up -d --build`. To use an image
 you built or host elsewhere, set `DORA_IMAGE` in `.env`.
 
+## The BRouter image
+
+`[Changed in v0.5.0]` `brouter` is built from `brouter.Dockerfile`: BRouter's image (`BROUTER_IMAGE`, pinned by digest)
+plus Dora's profiles in `profiles2/`. `docker compose up -d --build` rebuilds it after a `git pull`. This is also what
+lets you add Dora to another stack with a remote build (see [[Bob-integration]]).
+
 ## Updating BRouter
 
 `[Changed in v0.2.0]` Segment files are rebuilt upstream with BRouter's current lookup table. A BRouter that is too
@@ -81,5 +87,5 @@ volume until you remove them.
 
 Set `BROUTER_URL=https://brouter.de/brouter` and run only the `dora` service: `docker compose up -d --no-deps dora`.
 Read the throttling notes in [[Configuration]] first. The public instance cannot load Dora's custom profiles, so
-running falls back to `hiking-mountain` there (see [[Profiles]]). With your own BRouter outside this compose file, mount
-`profiles/running-deserted.brf` into its `profiles2` folder.
+running falls back to `hiking-mountain` there (see [[Profiles]]). With your own BRouter outside this compose file, put
+`profiles/running-deserted.brf` in its `profiles2` folder.

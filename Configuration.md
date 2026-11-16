@@ -53,6 +53,6 @@ These are read by `docker-compose.yml`, not by Dora itself.
 |---|---|---|
 | `DORA_PORT` | `8000` | Host port of the API. `[Since v0.1.0]` |
 | `DORA_IMAGE` | `dora:local` | Image for `dora` and `segments`, built from the checkout. Override to use an image you host yourself. `[Changed in v0.3.0]`: was a GHCR name that was never published. |
-| `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter@sha256:fbc2a0e4…` | BRouter image, pinned by digest. `[Changed in v0.2.0]`: v1.7.8 could not read current segment files; see [[Self-hosting]]. |
+| `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter@sha256:fbc2a0e4…` | Base BRouter image, pinned by digest; `brouter.Dockerfile` adds Dora's profiles on top (`[Changed in v0.5.0]`). `[Changed in v0.2.0]`: v1.7.8 could not read current segment files; see [[Self-hosting]]. |
 | `BROUTER_MAXTHREADS` | `4` | BRouter worker threads; Dora sends at most 4 routing calls at once. `[Since v0.1.0]` |
 | `BROUTER_JAVA_OPTS` | `-Xmx1024M -Xms128M -Xmn8M -DmaxRunningTime=60 …` | JVM options; 1 GB heap is enough for 150 km bike loops. `[Since v0.1.0]` |
