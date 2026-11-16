@@ -33,7 +33,7 @@ within the time budget.
 | `near` | | Where to look first when geocoding `place`. |
 | `distance_km` | | Wanted length, 1–300. Give this or `duration_min`. |
 | `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km`, `speed_kmh`, or the activity's default pace (running: 6:00 min/km). |
-| `activity` | `running` | Only `running` for now. |
+| `activity` | `running` | Only `running` for now. It routes with the [[Profiles]] page's `running-deserted` profile `[Since v0.4.0]`. |
 | `surface` | `mixed` | `paved`, `unpaved` or `mixed`. |
 | `count` | `3` | Distinct loops wanted, 1–5. |
 | `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |
