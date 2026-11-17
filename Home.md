@@ -1,7 +1,7 @@
 # Dora
 
 **Dora explores the map so you can just run.** Dora is a self-hosted generator of **loop routes** (start = finish)
-of a chosen distance, for **running, hiking and cycling**. It routes with [BRouter](https://github.com/abrensch/brouter)
+of a chosen distance, for **running, hiking and walking** (on foot only). It routes with [BRouter](https://github.com/abrensch/brouter)
 on OpenStreetMap data and returns each loop as a GPX file, a map image and stats.
 
 > Status: early development. `[Since v0.1.0]`: Docker stack, BRouter segment downloader and `/health`.
@@ -29,8 +29,8 @@ Two ways to use it:
 
 | | Install | Use |
 |---|---|---|
-| Library | `pip install dora-routes` | `import dora_routes` (no web framework needed) |
-| HTTP service | `docker compose up -d` or `pip install "dora-routes[server]"` | `uvicorn dora_routes.server.app:app` |
+| Library | `pip install "dora-routes @ git+https://github.com/Constantin-Hentgen/Dora"` | `import dora_routes` (no web framework needed) |
+| HTTP service | `docker compose up -d` or `pip install "dora-routes[server] @ git+https://github.com/Constantin-Hentgen/Dora"` | `uvicorn dora_routes.server.app:app` |
 
 ## Pages
 

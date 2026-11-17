@@ -10,6 +10,7 @@ and are copied into the BRouter image (`brouter.Dockerfile`) next to the built-i
 | Profile | Activity | Based on |
 |---|---|---|
 | `running-deserted` | running | BRouter's `hiking-mountain` |
+| `hiking-trails` | hiking, walking `[Since v0.6.0]` | BRouter's `hiking-mountain` |
 
 ## running-deserted
 
@@ -79,3 +80,26 @@ It needs a BRouter that has both profiles and the tiles of the start points (the
 2. Nothing to register: `brouter.Dockerfile` copies every `profiles/*.brf`. Rebuild with `docker compose up -d --build`.
 3. Point an `Activity` at it; a test checks the file exists.
 4. Measure it with `scripts/compare_profiles.py` and put the table in the pull request.
+
+## hiking-trails
+
+`[Since v0.6.0]`
+
+For the `hiking` activity (and walking, which is hiking at a slower pace). Same structure as `running-deserted`, tuned for
+trails: waymarked hiking routes are strongly preferred, trails up to SAC T3 are allowed, forest tracks cost less, and
+steps and street crossings cost nothing. Car roads still cost extra (tertiary 2, secondary 5, primary 9, trunk 19) but less
+than for running, because a hiker may use a short quiet road to link trails. There is no elevation cost yet.
+
+On the public brouter.de, hiking falls back to `hiking-mountain`.
+
+### Measured gain
+
+Same 12 start points, 3 loops each, BRouter 1.7.10. `hiking-mountain` → `hiking-trails`, mean over the starts:
+
+| Distance | Deserted | Waymarked | Crowded | Busy roads | Distance error |
+|---|---|---|---|---|---|
+| 12 km | 54 % → 64 % | 21 % → 27 % | 16 % → 12 % | 3 % → 2 % | 11 % → 8 % |
+| 20 km | 56 % → 65 % | 26 % → 35 % | not recorded | not recorded | 6 % → 9 % |
+
+At 20 km the distance error is a little worse. Le Mans and Reims lose some waymarked share to unmarked paths. Compare
+your own change with `scripts/compare_profiles.py --activity hiking --before hiking-mountain --after hiking-trails --km 12`.

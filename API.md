@@ -3,7 +3,7 @@
 `[Since v0.3.0]`
 
 The API is served by the `dora` container (or `uvicorn dora_routes.server.app:app` after
-`pip install "dora-routes[server]"`). The interactive OpenAPI docs are at `/docs`, the schema at `/openapi.json`.
+`pip install "dora-routes[server] @ git+https://github.com/Constantin-Hentgen/Dora"`). The interactive OpenAPI docs are at `/docs`, the schema at `/openapi.json`.
 
 ## POST /v1/loops
 

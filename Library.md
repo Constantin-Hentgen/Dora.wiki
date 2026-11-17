@@ -3,7 +3,7 @@
 `[Since v0.2.0]`
 
 ```sh
-pip install dora-routes
+pip install "dora-routes @ git+https://github.com/Constantin-Hentgen/Dora"   # not published on PyPI
 ```
 
 The library needs a BRouter to talk to: the [[Self-hosting]] stack, or any BRouter set with `BROUTER_URL` (see
@@ -32,8 +32,8 @@ within the time budget.
 | `place` | | Free text, geocoded with Nominatim (`"bois de vincennes"`). Raises `PlaceNotFoundError` if unknown. |
 | `near` | | Where to look first when geocoding `place`. |
 | `distance_km` | | Wanted length, 1–300. Give this or `duration_min`. |
-| `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km`, `speed_kmh`, or the activity's default pace (running: 6:00 min/km). |
-| `activity` | `running` | Only `running` for now. It routes with the [[Profiles]] page's `running-deserted` profile `[Since v0.4.0]`. |
+| `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km` or the activity's default pace (running: 6:00 min/km, hiking: 12:00 min/km; for walking pass a slower pace). |
+| `activity` | `running` | `running` (profile `running-deserted`, `[Since v0.4.0]`) or `hiking` (profile `hiking-trails`, `[Since v0.6.0]`). Walking is `hiking` with a slower `pace_min_per_km`. Dora is on foot only; cycling is out of scope. See [[Profiles]]. |
 | `surface` | `mixed` | `paved`, `unpaved` or `mixed`. |
 | `count` | `3` | Distinct loops wanted, 1–5. |
 | `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |

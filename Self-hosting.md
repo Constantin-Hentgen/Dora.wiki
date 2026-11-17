@@ -41,7 +41,7 @@ for loop routing. Add a cron line on the host:
 - BRouter keeps tiles open, hence the restart afterwards.
 - The command exits non-zero if a tile could not be refreshed, so cron mails you.
 
-Outside Docker, the same command is `dora-segments` (from `pip install dora-routes`):
+Outside Docker, the same command is `dora-segments` (from `pip install "dora-routes @ git+https://github.com/Constantin-Hentgen/Dora"`, not on PyPI):
 
 ```sh
 dora-segments --dir ./segments4                        # SEGMENTS_BBOX, default France
