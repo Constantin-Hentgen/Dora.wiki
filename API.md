@@ -9,7 +9,7 @@ The API is served by the `dora` container (or `uvicorn dora_routes.server.app:ap
 
 Distinct loops (start = finish) of about the wanted distance, best first. The body has the same fields as the
 [[Library]] request (`start` or `place`, `distance_km` or `duration_min`, `surface`, `count`, `avoid_tracks`,
-`never_done`, `lang`, `climb_m`, `pass_by`…). Unknown fields are rejected.
+`never_done`, `lang`, `climb_m`, `pass_by`, `end`…). Unknown fields are rejected.
 
 ```sh
 curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
@@ -30,6 +30,7 @@ curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
       "shares": {"deserted": 0.65, "paved": 0.7, "crowded": 0.1, "busy": 0.0, "marked": 0.3},
       "crossings": 12,
       "novelty": null,               // 0–1 when `avoid_tracks` was given
+      "kind": "loop",                // or "point_to_point" with `end` [Since v0.8.0]
       "passes": [],                  // wanted places within 50 m, with `pass_by` [Since v0.7.0]
       "pass_by_met": null,           // with `pass_by`: every kind passed [Since v0.7.0]
       "climb_target_met": null,      // with `climb_m`: within ±25 % [Since v0.7.0]

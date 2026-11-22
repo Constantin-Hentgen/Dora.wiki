@@ -30,6 +30,7 @@ within the time budget.
 |---|---|---|
 | `start` | | `{"lat": …, "lon": …}`: start and finish. Give this or `place`. |
 | `place` | | Free text, geocoded with Nominatim (`"bois de vincennes"`). Raises `PlaceNotFoundError` if unknown. |
+| `end` | | `{"lat": …, "lon": …}`: a finish different from the start, for a point-to-point route of about `distance_km`. Dora returns the direct route when it is already long enough (or when the wanted distance is above 3× the direct one); otherwise 4 detours that bend left or right of the straight line. Not combinable with `pass_by` yet. Tested against a simulated router only, not yet measured on real roads. `[Since v0.8.0]` |
 | `near` | | Where to look first when geocoding `place`. |
 | `distance_km` | | Wanted length, 1–300. Give this or `duration_min`. |
 | `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km` or the activity's default pace (running: 6:00 min/km, hiking: 12:00 min/km; for walking pass a slower pace). |
@@ -53,6 +54,7 @@ A bad request raises `pydantic.ValidationError`. You can also build a `LoopReque
 | `shares.deserted` | Share on paths, tracks, bridleways and footways without designated bike traffic: no cars, no crowds. |
 | `shares.calm`, `shares.busy`, `shares.crowded` | Share on small streets; on main roads; on pedestrian streets, cycleways and shared bike paths. |
 | `shares.paved`, `shares.marked` | Share paved; share on waymarked hiking trails. |
+| `kind` | `loop`, or `point_to_point` when `end` was given. `[Since v0.8.0]` |
 | `climb_target_met` | With `climb_m` asked: whether the climb is within ±25 % of it. `[Since v0.7.0]` |
 | `passes`, `pass_by_met` | Wanted places within 50 m of the path (`kind`, `name`, `lat`, `lon`), and whether every asked kind is passed. A caption gains `via <name>`. `[Since v0.7.0]` |
 | `crossings`, `crossings_per_km` | Pedestrian crossings and traffic lights passed. |
