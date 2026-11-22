@@ -30,7 +30,7 @@ within the time budget.
 |---|---|---|
 | `start` | | `{"lat": …, "lon": …}`: start and finish. Give this or `place`. |
 | `place` | | Free text, geocoded with Nominatim (`"bois de vincennes"`). Raises `PlaceNotFoundError` if unknown. |
-| `end` | | `{"lat": …, "lon": …}`: a finish different from the start, for a point-to-point route of about `distance_km`. Dora returns the direct route when it is already long enough (or when the wanted distance is above 3× the direct one); otherwise 4 detours that bend left or right of the straight line. Not combinable with `pass_by` yet. Tested against a simulated router only, not yet measured on real roads. `[Since v0.8.0]` |
+| `end` | | `{"lat": …, "lon": …}`: a finish different from the start, for a point-to-point route of about `distance_km`. Dora returns the direct route when it is already long enough (or when the wanted distance is above 3× the direct one); otherwise 4 detours that bend left or right of the straight line. Not combinable with `pass_by` yet. Measured on real roads, see below. `[Since v0.8.0]` |
 | `near` | | Where to look first when geocoding `place`. |
 | `distance_km` | | Wanted length, 1–300. Give this or `duration_min`. |
 | `duration_min` | | Wanted duration, turned into a distance with `pace_min_per_km` or the activity's default pace (running: 6:00 min/km, hiking: 12:00 min/km; for walking pass a slower pace). |
@@ -97,3 +97,16 @@ The whole request has a time budget (`REQUEST_TIMEOUT_S`, 45 s): bearings still 
 docker compose up -d brouter          # or any BRouter with the Paris tile
 uv run --frozen python -m pytest -q -m brouter
 ```
+
+## Point-to-point: measured
+
+`[Since v0.8.0]` BRouter 1.7.10, tile `E0_N45`, 6 public starts (Paris, Versailles, Rambouillet, Fontainebleau, Orléans, Reims), finish due east, 3 routes asked per start:
+
+| Case | Routes | Mean distance error | Within ±10 % | Backtrack |
+|---|---|---|---|---|
+| hiking, 5 km apart, wanted 8 km | 11 | 5 % | 10 of 11 | 0 % |
+| hiking, 5 km apart, wanted 12 km | 12 | 9 % | 10 of 12 | 0 % |
+| running, 8 km apart, wanted 10 km | 6 | 10 % | 3 of 6 | 0 % |
+| hiking, 3 km apart, wanted 15 km | 6 | 51 % | 2 of 6 | 0 % |
+
+When the direct route is already about the wanted length, only that route is returned. When the wanted distance is more than 3× the direct one, Dora also returns just the direct route, and its distance tells the truth (last row). One direction and one tile only were tested.
