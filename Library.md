@@ -113,7 +113,7 @@ When the direct route is already about the wanted length, only that route is ret
 
 ## Climb target: measured
 
-`[Since v0.7.0]` BRouter 1.7.10, tile `E0_N45` (Paris basin, flat), hiking, 12 km, 8 public starts, 5 candidate loops each. The candidates of one start differ little (Rambouillet 20–42 m, Orléans 21–37 m, Versailles 113–160 m, Sceaux 69–219 m). Asking `climb_m` 40 gives a first loop of 97 m climb on average; asking 150 gives 115 m. So the target only picks among near-identical loops: expect it to work where the terrain offers different climbs, and not to *create* climb. The distance band still comes first: a loop outside ±10 % loses even if its climb fits. Steering the routes towards higher terrain is not built yet.
+`[Since v0.7.0]` BRouter 1.7.10, tile `E0_N45` (Paris basin, flat), hiking, 12 km, 8 public starts, 5 candidate loops each. The candidates of one start differ little (Rambouillet 20–42 m, Orléans 21–37 m, Versailles 113–160 m, Sceaux 69–219 m). Asking `climb_m` 40 gives a first loop of 97 m climb on average; asking 150 gives 115 m. So the target only picks among near-identical loops: expect it to work where the terrain offers different climbs, and not to *create* climb. `[Changed in v0.8.1]` With a climb target the distance band is ±25 % instead of ±10 %: before, a steep loop slightly too long always lost to a flat one in the band. On hilly starts (tile `E5_N45`, hiking, 12 km), Annecy with target 600 m now returns the 676 m loop (14.8 km) instead of an 86 m one; Grenoble with target 100 m returns 153 m instead of 179 m. Candidates are still only 3 to 5 per start. Steering the routes towards higher terrain is not built yet.
 
 ## Places to pass by: not measured
 
