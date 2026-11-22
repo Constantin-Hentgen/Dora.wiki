@@ -37,6 +37,8 @@ within the time budget.
 | `surface` | `mixed` | `paved`, `unpaved` or `mixed`. |
 | `count` | `3` | Distinct loops wanted, 1–5. |
 | `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |
+| `climb_m` | | Wanted ascent (D+) in metres, 10–5000. Loops whose climb is closest come first. It only ranks the ~6 candidate loops, it does not steer the route, so a flat region still gives flat loops (see `climb_target_met`). `[Since v0.7.0]` |
+| `pass_by` | `[]` | Up to 4 kinds of place to pass by, best effort: `viewpoint`, `clearing`, `water`, `peak`, `picnic`, `restaurant`, `cafe`, `supermarket`. Dora looks them up with Overpass and routes up to 4 extra loops through them. With no place in range, or when Overpass fails, you get the normal loops and no error. Opening hours are not checked. `[Since v0.7.0]` |
 | `never_done` | `false` | Keep only loops with at least 80 % outside `avoid_tracks`. If none qualifies, the single most novel loop is returned; check its `novelty`. |
 | `lang` | `en` | Caption language: `en` or `fr`. |
 
@@ -51,6 +53,8 @@ A bad request raises `pydantic.ValidationError`. You can also build a `LoopReque
 | `shares.deserted` | Share on paths, tracks, bridleways and footways without designated bike traffic: no cars, no crowds. |
 | `shares.calm`, `shares.busy`, `shares.crowded` | Share on small streets; on main roads; on pedestrian streets, cycleways and shared bike paths. |
 | `shares.paved`, `shares.marked` | Share paved; share on waymarked hiking trails. |
+| `climb_target_met` | With `climb_m` asked: whether the climb is within ±25 % of it. `[Since v0.7.0]` |
+| `passes`, `pass_by_met` | Wanted places within 50 m of the path (`kind`, `name`, `lat`, `lon`), and whether every asked kind is passed. A caption gains `via <name>`. `[Since v0.7.0]` |
 | `crossings`, `crossings_per_km` | Pedestrian crossings and traffic lights passed. |
 | `novelty` | Share never done before (only with `avoid_tracks` or `never_done`). |
 | `caption` | One line for humans: `8.0 km · 59 % away from cars and crowds · 20 crossings · 25 m climb`. |

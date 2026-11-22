@@ -9,7 +9,7 @@ The API is served by the `dora` container (or `uvicorn dora_routes.server.app:ap
 
 Distinct loops (start = finish) of about the wanted distance, best first. The body has the same fields as the
 [[Library]] request (`start` or `place`, `distance_km` or `duration_min`, `surface`, `count`, `avoid_tracks`,
-`never_done`, `lang`…). Unknown fields are rejected.
+`never_done`, `lang`, `climb_m`, `pass_by`…). Unknown fields are rejected.
 
 ```sh
 curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
@@ -30,6 +30,9 @@ curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
       "shares": {"deserted": 0.65, "paved": 0.7, "crowded": 0.1, "busy": 0.0, "marked": 0.3},
       "crossings": 12,
       "novelty": null,               // 0–1 when `avoid_tracks` was given
+      "passes": [],                  // wanted places within 50 m, with `pass_by` [Since v0.7.0]
+      "pass_by_met": null,           // with `pass_by`: every kind passed [Since v0.7.0]
+      "climb_target_met": null,      // with `climb_m`: within ±25 % [Since v0.7.0]
       "caption": "8,1 km · 65 % sans voitures ni foule · 12 traversées · 30 % sur sentiers balisés · D+ 27 m",
       "geojson": {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[2.44, 48.835, 36.0], …]}, "properties": {…}},
       "gpx_url": "http://localhost:8000/v1/loops/k3Jx….gpx",

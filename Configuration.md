@@ -24,6 +24,7 @@ personal use.
 | Variable | Default | Meaning |
 |---|---|---|
 | `NOMINATIM_URL` | `https://nominatim.openstreetmap.org/search` | Geocoder for `place`. Dora sends at most 1 request per second and caches answers, as Nominatim's policy asks. `[Since v0.2.0]` |
+| `OVERPASS_URL` | `https://overpass-api.de/api/interpreter` | Overpass endpoint for `pass_by`. One small query per request (a circle around the start), spaced by a second and cached. The public server can be at capacity (HTTP 502): Dora then returns the normal loops. Self-host Overpass for volume use. `[Since v0.7.0]` |
 | `TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | Map tile template. The OSM servers are for low volume: use your own or a commercial server otherwise. `[Since v0.2.0]` |
 | `TILE_CACHE_DIR` | `~/.cache/dora-routes/tiles` | Disk cache for tiles (kept 7 days). `[Since v0.2.0]` |
 | `MAP_SIZE_PX` | `800` | Width and height of the map image, 200–2000. `[Since v0.2.0]` |
