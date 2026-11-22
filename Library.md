@@ -38,7 +38,7 @@ within the time budget.
 | `surface` | `mixed` | `paved`, `unpaved` or `mixed`. |
 | `count` | `3` | Distinct loops wanted, 1–5. |
 | `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |
-| `climb_m` | | Wanted ascent (D+) in metres, 10–5000. Loops whose climb is closest come first. It only ranks the ~6 candidate loops, it does not steer the route, so a flat region still gives flat loops (see `climb_target_met`). `[Since v0.7.0]` |
+| `climb_m` | | Wanted ascent (D+) in metres, 10–5000. Loops whose climb is closest come first. It only ranks the ~6 candidate loops, it does not steer the route, so a flat region still gives flat loops (see `climb_target_met`). Measured: see below. `[Since v0.7.0]` |
 | `pass_by` | `[]` | Up to 4 kinds of place to pass by, best effort: `viewpoint`, `clearing`, `water`, `peak`, `picnic`, `restaurant`, `cafe`, `supermarket`. Dora looks them up with Overpass and routes up to 4 extra loops through them. With no place in range, or when Overpass fails, you get the normal loops and no error. Opening hours are not checked. `[Since v0.7.0]` |
 | `never_done` | `false` | Keep only loops with at least 80 % outside `avoid_tracks`. If none qualifies, the single most novel loop is returned; check its `novelty`. |
 | `lang` | `en` | Caption language: `en` or `fr`. |
@@ -110,3 +110,11 @@ uv run --frozen python -m pytest -q -m brouter
 | hiking, 3 km apart, wanted 15 km | 6 | 51 % | 2 of 6 | 0 % |
 
 When the direct route is already about the wanted length, only that route is returned. When the wanted distance is more than 3× the direct one, Dora also returns just the direct route, and its distance tells the truth (last row). One direction and one tile only were tested.
+
+## Climb target: measured
+
+`[Since v0.7.0]` BRouter 1.7.10, tile `E0_N45` (Paris basin, flat), hiking, 12 km, 8 public starts, 5 candidate loops each. The candidates of one start differ little (Rambouillet 20–42 m, Orléans 21–37 m, Versailles 113–160 m, Sceaux 69–219 m). Asking `climb_m` 40 gives a first loop of 97 m climb on average; asking 150 gives 115 m. So the target only picks among near-identical loops: expect it to work where the terrain offers different climbs, and not to *create* climb. The distance band still comes first: a loop outside ±10 % loses even if its climb fits. Steering the routes towards higher terrain is not built yet.
+
+## Places to pass by: not measured
+
+`pass_by` is tested against a simulated Overpass only. When the public Overpass servers were tried for a measurement they timed out, so Dora fell back to normal loops, as designed. Use your own Overpass for regular use, and treat the feature as unmeasured.
