@@ -23,22 +23,24 @@ services:
       - dora
 
   dora: &dora
-    build: https://github.com/Constantin-Hentgen/Dora.git#v0.5.0
-    image: dora:0.5.0
+    build: https://github.com/Constantin-Hentgen/Dora.git#v0.10.0
+    image: dora:0.10.0
     restart: unless-stopped
     environment:
       BROUTER_URL: http://brouter:17777/brouter
       LOG_LEVEL: ${DORA_LOG_LEVEL:-INFO}
+    volumes:
+      - dora-places:/places:ro
     depends_on:
       - brouter
 
   brouter:
     build:
-      context: https://github.com/Constantin-Hentgen/Dora.git#v0.5.0
+      context: https://github.com/Constantin-Hentgen/Dora.git#v0.10.0
       dockerfile: brouter.Dockerfile
       args:
         BROUTER_IMAGE: ghcr.io/abrensch/brouter@sha256:fbc2a0e47e655fb20ab0005c9f5fbc60e6e45e0997092713c1b996bc7cf01711
-    image: dora-brouter:0.5.0
+    image: dora-brouter:0.10.0
     restart: unless-stopped
     environment:
       MAXTHREADS: "4"
@@ -61,7 +63,19 @@ services:
 
 volumes:
   dora-segments:
+  dora-places:
 ```
+
+`[Changed in v0.10.0]` For `pass_by` (viewpoints, food shops), build the places index once, then monthly, on the Docker host. The volume name carries your stack name (`docker volume ls`):
+
+```sh
+docker run --rm -v <stack>_dora-places:/places \
+  -e PLACES_EXTRACT_URL=https://download.geofabrik.de/europe/france/<your-region>-latest.osm.pbf \
+  dora:0.10.0 dora-places
+```
+
+Hiking is `"activity": "hiking"` in the request. This stack and command have not been tried on a real Portainer host.
+
 
 - The first start takes a few minutes: `segments` downloads the tiles, then `brouter` starts, then `dora`.
 - Needs about 2 GB of disk and 1.5 GB of RAM more than Bob alone.
