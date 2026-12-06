@@ -32,6 +32,7 @@ curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
       "novelty": null,               // 0–1 when `avoid_tracks` was given
       "kind": "loop",                // or "point_to_point" with `end` [Since v0.8.0]
       "passes": [],                  // wanted places within 50 m, with `pass_by` [Since v0.7.0]
+      // top level, next to "loops": "places_unavailable": true when places could not be looked up [Since v0.10.0]
       "pass_by_met": null,           // with `pass_by`: every kind passed [Since v0.7.0]
       "climb_target_met": null,      // with `climb_m`: within ±25 % [Since v0.7.0]
       "caption": "8,1 km · 65 % sans voitures ni foule · 12 traversées · 30 % sur sentiers balisés · D+ 27 m",

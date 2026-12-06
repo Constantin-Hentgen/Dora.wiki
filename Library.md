@@ -39,7 +39,7 @@ within the time budget.
 | `count` | `3` | Distinct loops wanted, 1–5. |
 | `avoid_tracks` | `[]` | Past activities as encoded polylines (the Google/Strava format). Each loop then gets a `novelty`. |
 | `climb_m` | | Wanted ascent (D+) in metres, 10–5000. Loops whose climb is closest come first. It only ranks the ~6 candidate loops, it does not steer the route, so a flat region still gives flat loops (see `climb_target_met`). Measured: see below. `[Since v0.7.0]` |
-| `pass_by` | `[]` | Up to 4 kinds of place to pass by, best effort: `viewpoint`, `clearing`, `water`, `peak`, `picnic`, `restaurant`, `cafe`, `supermarket`. Dora looks them up with Overpass and routes up to 4 extra loops through them. With no place in range, or when Overpass fails, you get the normal loops and no error. Opening hours are not checked. `[Since v0.7.0]` |
+| `pass_by` | `[]` | Up to 4 kinds of place to pass by, best effort: `viewpoint`, `clearing`, `water`, `peak`, `picnic`, `restaurant`, `cafe`, `supermarket`, `grocery` (`[Since v0.10.0]`: any food shop). Dora looks them up in the local places index (`[Since v0.10.0]`, see [[Self-hosting]]), else with Overpass, and routes up to 4 extra loops through them. With no place in range, or when the lookup fails, you get the normal loops and no error; `places_unavailable` tells the two apart (`[Since v0.10.0]`). Opening hours are not checked. `[Since v0.7.0]` |
 | `never_done` | `false` | Keep only loops with at least 80 % outside `avoid_tracks`. If none qualifies, the single most novel loop is returned; check its `novelty`. |
 | `lang` | `en` | Caption language: `en` or `fr`. |
 
@@ -115,6 +115,15 @@ When the direct route is already about the wanted length, only that route is ret
 
 `[Since v0.7.0]` BRouter 1.7.10, tile `E0_N45` (Paris basin, flat), hiking, 12 km, 8 public starts, 5 candidate loops each. The candidates of one start differ little (Rambouillet 20–42 m, Orléans 21–37 m, Versailles 113–160 m, Sceaux 69–219 m). Asking `climb_m` 40 gives a first loop of 97 m climb on average; asking 150 gives 115 m. So the target only picks among near-identical loops: expect it to work where the terrain offers different climbs, and not to *create* climb. `[Changed in v0.8.1]` With a climb target the distance band is ±25 % instead of ±10 %: before, a steep loop slightly too long always lost to a flat one in the band. On hilly starts (tile `E5_N45`, hiking, 12 km), Annecy with target 600 m now returns the 676 m loop (14.8 km) instead of an 86 m one; Grenoble with target 100 m returns 153 m instead of 179 m. Candidates are still only 3 to 5 per start. `[Changed in v0.9.0]` With `climb_m`, Dora tries 12 bearings (every 30°) instead of 6, so a request takes about twice as many BRouter calls (10–28 s measured, instead of 8–12 s), and the climb error is measured against at least 200 m so a small target still tells steep loops apart. First-loop climb for targets 100 / 300 / 600 m, hiking 12 km: Gérardmer 312 / 312 / 618, Annecy 86 / 488 / 488, Grenoble 179 / 375 / 549, Besançon 120 / 318 / 416. Closer to the target in 8 of 12 cases, same in 2, further in 2 (Annecy 600 m: 488 instead of 676, because the 676 m loop is 23 % too long). It still does not route towards hills: flat regions stay flat. Steering the routes towards higher terrain is not built yet.
 
-## Places to pass by: not measured
+## Places to pass by: measured
 
-`pass_by` is tested against a simulated Overpass only. When the public Overpass servers were tried for a measurement they timed out, so Dora fell back to normal loops, as designed. Use your own Overpass for regular use, and treat the feature as unmeasured.
+`[Since v0.10.0]` With the local index (Île-de-France), BRouter 1.7.10, hiking, 12 km, 3 loops asked. Loops passing the kind:
+
+| Start | `viewpoint` | `grocery` |
+|---|---|---|
+| Versailles | 2 of 3 | 1 of 3 |
+| Fontainebleau | 3 of 3 | 3 of 3 |
+| Saint-Germain-en-Laye | 2 of 3 | 3 of 3 |
+| Rambouillet | 0 of 3 | 2 of 3 |
+
+1 to 6 s per request. The public Overpass servers failed repeatedly in our tests, so use the local index.

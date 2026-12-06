@@ -27,6 +27,22 @@ Three services start in order:
 
 `GET /health` returns 200 when BRouter answers and 503 otherwise; the Docker healthcheck uses it.
 
+## Places to pass by
+
+`[Since v0.10.0]` `pass_by` (viewpoints, food shops…) reads a small local index. Put the extract of your region in `.env`, from [download.geofabrik.de](https://download.geofabrik.de/):
+
+```sh
+PLACES_EXTRACT_URL=https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf
+```
+
+then build it, once and then monthly:
+
+```sh
+docker compose run --rm places
+```
+
+Île-de-France: 325 MB downloaded, about 2 minutes, 670 MB of RAM at peak, a 3 MB index. No restart needed. Outside Docker: `pip install "dora-routes[places] @ git+https://github.com/Constantin-Hentgen/Dora"` then `dora-places`. Without an index Dora asks the public Overpass server, which often fails. The compose service has not been run on a real Docker host yet.
+
 ## Keep the map data up to date
 
 OpenStreetMap changes every day and the public segment server rebuilds tiles about weekly. A monthly refresh is plenty
