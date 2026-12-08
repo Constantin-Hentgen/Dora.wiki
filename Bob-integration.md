@@ -23,8 +23,8 @@ services:
       - dora
 
   dora: &dora
-    build: https://github.com/Constantin-Hentgen/Dora.git#v0.10.0
-    image: dora:0.10.0
+    build: https://github.com/Constantin-Hentgen/Dora.git#v0.11.0
+    image: dora:0.11.0
     restart: unless-stopped
     environment:
       BROUTER_URL: http://brouter:17777/brouter
@@ -36,11 +36,11 @@ services:
 
   brouter:
     build:
-      context: https://github.com/Constantin-Hentgen/Dora.git#v0.10.0
+      context: https://github.com/Constantin-Hentgen/Dora.git#v0.11.0
       dockerfile: brouter.Dockerfile
       args:
         BROUTER_IMAGE: ghcr.io/abrensch/brouter@sha256:fbc2a0e47e655fb20ab0005c9f5fbc60e6e45e0997092713c1b996bc7cf01711
-    image: dora-brouter:0.10.0
+    image: dora-brouter:0.11.0
     restart: unless-stopped
     environment:
       MAXTHREADS: "4"
@@ -49,13 +49,18 @@ services:
       - dora-segments:/segments4:ro
     depends_on:
       segments:
-        condition: service_completed_successfully
+        condition: service_healthy
 
-  segments:   # one-shot: downloads the BRouter map tiles (about 1.5 GB for France, first start only)
+  segments:   # downloads the BRouter map tiles (about 1.5 GB for France, first start only), then refreshes them
     <<: *dora
-    command: ["dora-segments", "--ok-if-present"]
-    restart: "no"
+    command: ["dora-segments", "--serve", "--every", "30d"]
     depends_on: []
+    healthcheck:   # replaces the image's own, which targets the API
+      test: ["CMD", "dora-segments", "--check"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 1h
     volumes:
       - dora-segments:/segments4
     environment:
@@ -71,7 +76,7 @@ volumes:
 ```sh
 docker run --rm -v <stack>_dora-places:/places \
   -e PLACES_EXTRACT_URL=https://download.geofabrik.de/europe/france/<your-region>-latest.osm.pbf \
-  dora:0.10.0 dora-places
+  dora:0.11.0 dora-places
 ```
 
 Hiking is `"activity": "hiking"` in the request. This stack and command have not been tried on a real Portainer host.
@@ -80,8 +85,10 @@ Hiking is `"activity": "hiking"` in the request. This stack and command have not
 - The first start takes a few minutes: `segments` downloads the tiles, then `brouter` starts, then `dora`.
 - Needs about 2 GB of disk and 1.5 GB of RAM more than Bob alone.
 - To upgrade Dora, change the version in the three `#vX.Y.Z` / image tags and redeploy the stack.
-- Refresh the map data monthly: in Portainer, *Recreate* the `segments` container then restart `brouter`
-  (or the cron line in [[Self-hosting]]).
+- `[Changed in v0.11.0]` `segments` stays up, shows as healthy and refreshes the map data every 30 days by itself:
+  no wrapper script, no marker file, no manual *Recreate*. Before v0.11.0 it was a one-shot container
+  (`dora-segments --ok-if-present`, `restart: "no"`, `condition: service_completed_successfully`) that showed as
+  stopped, and the refresh was manual. See [[Self-hosting]].
 - Variables Dora understands are in [[Configuration]]; none is required here. The map tiles come from
   tile.openstreetmap.org and places from Nominatim, both with the cache and rate limits their policies ask for.
 - If you would rather keep Dora out of Bob's stack, deploy Dora's own repository as a separate stack and attach

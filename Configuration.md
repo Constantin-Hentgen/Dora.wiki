@@ -48,6 +48,9 @@ personal use.
 | `SEGMENTS_BASE_URL` | `https://brouter.de/brouter/segments4/` | Where the rd5 tiles are downloaded from. `[Since v0.1.0]` |
 | `SEGMENTS_DIR` | `./segments4` (Docker image: `/segments4`) | Where the tiles are written. `[Since v0.1.0]` |
 
+`dora-segments --check` reads `SEGMENTS_BBOX` and `SEGMENTS_DIR` too: give the area by the variable, not by `--bbox`
+on the command, so that the healthcheck looks at the same tiles. `[Since v0.11.0]`
+
 ## docker compose only
 
 These are read by `docker-compose.yml`, not by Dora itself.
@@ -55,6 +58,7 @@ These are read by `docker-compose.yml`, not by Dora itself.
 | Variable | Default | Meaning |
 |---|---|---|
 | `DORA_PORT` | `8000` | Host port of the API. `[Since v0.1.0]` |
+| `SEGMENTS_EVERY` | `30d` | How often the `segments` container refreshes the tiles (`12h`, `30d`, `2w`…, at least `1h`). `[Since v0.11.0]` |
 | `DORA_IMAGE` | `dora:local` | Image for `dora` and `segments`, built from the checkout. Override to use an image you host yourself. `[Changed in v0.3.0]`: was a GHCR name that was never published. |
 | `BROUTER_IMAGE` | `ghcr.io/abrensch/brouter@sha256:fbc2a0e4…` | Base BRouter image, pinned by digest; `brouter.Dockerfile` adds Dora's profiles on top (`[Changed in v0.5.0]`). `[Changed in v0.2.0]`: v1.7.8 could not read current segment files; see [[Self-hosting]]. |
 | `BROUTER_MAXTHREADS` | `4` | BRouter worker threads; Dora sends at most 4 routing calls at once. `[Since v0.1.0]` |
