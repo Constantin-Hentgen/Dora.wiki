@@ -29,6 +29,8 @@ curl -s localhost:8000/v1/loops -H 'content-type: application/json' \
       "bearing": 120.0,              // direction the loop heads in, degrees from north
       "shares": {"deserted": 0.65, "paved": 0.7, "crowded": 0.1, "busy": 0.0, "marked": 0.3},
       "crossings": 12,
+      "out_and_back_m": 20,          // longest stretch walked twice, in metres; never above 250 unless the
+                                     // start is in a dead-end [Since v0.11.1]
       "novelty": null,               // 0–1 when `avoid_tracks` was given
       "kind": "loop",                // or "point_to_point" with `end` [Since v0.8.0]
       "passes": [],                  // wanted places within 50 m, with `pass_by` [Since v0.7.0]

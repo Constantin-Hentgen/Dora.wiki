@@ -58,6 +58,7 @@ A bad request raises `pydantic.ValidationError`. You can also build a `LoopReque
 | `climb_target_met` | With `climb_m` asked: whether the climb is within ±25 % of it. `[Since v0.7.0]` |
 | `passes`, `pass_by_met` | Wanted places within 50 m of the path (`kind`, `name`, `lat`, `lon`), and whether every asked kind is passed. A caption gains `via <name>`. `[Since v0.7.0]` |
 | `crossings`, `crossings_per_km` | Pedestrian crossings and traffic lights passed. |
+| `retrace_km` | Longest stretch that runs along a part of the loop walked earlier, in km. 0 for a true loop. `[Since v0.11.1]` |
 | `novelty` | Share never done before (only with `avoid_tracks` or `never_done`). |
 | `caption` | One line for humans: `8.0 km · 59 % away from cars and crowds · 20 crossings · 25 m climb`. |
 
@@ -84,7 +85,12 @@ own or a commercial tile server for more.
 4. **Dead-end spurs.** When a waypoint falls in a cul-de-sac, the router goes in and comes back the same way. It is
    invisible on a map but a watch would send you into it. Spurs are cut from the track (no extra routing call, up to
    3 passes for nested ones) and the distance is recomputed. A loop that still has one is never returned.
-5. **Filter and rank.** Loops with over 8 % of out-and-back are dropped when alternatives exist. The rest are scored:
+5. **Filter and rank.** Loops with over 8 % of out-and-back are dropped when alternatives exist.
+   `[Since v0.11.1]` A loop must not make its distance by leaving and coming back on the same way: Dora measures the
+   longest stretch that runs within 25 m of a part walked more than 300 m earlier, and drops every loop above 250 m,
+   even if fewer loops than asked are left. When the start is in a dead-end, every loop shares the same way out: the
+   limit is then the shortest one found plus 150 m. Before v0.11.1 a loop could leave and come back on up to 2 km of
+   the same way. The rest are scored:
    deserted share first, then calm streets; busy roads, crowds, bikes and crossings per km cost points; the wanted
    surface adds its own term. Loops within ±10 % of the distance are picked before any other.
 6. **Distinct.** Picked loops head in directions at least 90° apart, relaxed to 60° if that leaves too few.

@@ -159,6 +159,7 @@ is stateless and keeps nothing between requests.
       "bearing": 120.0,
       "shares": {"deserted": 0.65, "paved": 0.7, "crowded": 0.1, "busy": 0.0, "marked": 0.3},
       "crossings": 12,
+      "out_and_back_m": 20,            // longest stretch walked twice, in metres [Since v0.11.1]
       "novelty": 1.0,                  // 0–1, only when `avoid_tracks` or `never_done` was given, else null
       "caption": "8,1 km · 65 % sans voitures ni foule · 12 traversées · 30 % sur sentiers balisés · 100 % jamais couru",
       "geojson": {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[2.44, 48.835, 36.0], …]}, "properties": {…}},
